@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Charity for the Needy</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #2E7D32;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        header img {
+            width: 80px;
+            height: 80px;
+            margin: 10px;
+        }
+        h1 {
+            margin: 0;
+        }
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h2 {
+            color: #2E7D32; /* Main heading color */
+        }
+        /* Individual section styles */
+        .clothing {
+            background-color: #FFCCBC; /* Light Red */
+            border: 2px solid #D32F2F;
+        }
+        .food {
+            background-color: #BBDEFB; /* Light Blue */
+            border: 2px solid #1976D2;
+        }
+        .household {
+            background-color: #FFE0B2; /* Light Orange */
+            border: 2px solid #F57C00;
+        }
+        .cleaning {
+            background-color: #C8E6C9; /* Light Green */
+            border: 2px solid #388E3C;
+        }
+        .personal-care {
+            background-color: #E1BEE7; /* Light Purple */
+            border: 2px solid #8E24AA;
+        }
+        .section h3 {
+            color: black; /* Set all section headings to black */
+        }
+        .donation-list {
+            list-style-type: none;
+            padding: 0;
+        }
+        .donation-list li {
+            background: #e8f5e9;
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 4px;
+        }
+        .donation-form {
+            margin-top: 30px;
+            padding: 20px;
+            background: #e3f2fd;
+            border-radius: 4px;
+        }
+        .donation-form input, .donation-form textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .donation-form button {
+            background-color: #2E7D32;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #2E7D32;
+            color: white;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+        }
+        .donation-form h2 {
+            display: inline-block; /* Keep the arrow on the same line */
+            vertical-align: middle; /* Align arrow with text */
+        }
+        .finger-arrow {
+            color: blue;
+            font-size: 24px; /* Increase size of the arrow */
+            margin-left: 10px; /* Space between text and arrow */
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <img src="https://via.placeholder.com/80" alt="Charity Logo">
+        <img src="https://via.placeholder.com/80" alt="Donation Icon">
+        <h1>Charity for the Needy</h1>
+        <p>Donate essential items to help those in need</p>
+    </header>
+
+    <div class="container">
+        <h2>Essential Items for Donation</h2>
+
+        <div class="section clothing">
+            <h3>1. Clothing and Accessories:</h3>
+            <ul class="donation-list">
+                <li>Coats, sweaters, gloves</li>
+                <li>Shoes</li>
+                <li>Socks, hats, gloves, scarves</li>
+            </ul>
+        </div>
+
+        <div class="section food">
+            <h3>2. Food Items:</h3>
+            <ul class="donation-list">
+                <li>Rice</li>
+                <li>Vegetables and fruits</li>
+                <li>Pasta and canned tuna or chicken</li>
+                <li>Instant oatmeal or cereal</li>
+                <li>Canned beans</li>
+                <li>Sugar, condiments, olive oil, and spices</li>
+            </ul>
+        </div>
+
+        <div class="section household">
+            <h3>3. Household Items:</h3>
+            <ul class="donation-list">
+                <li>Kitchen supplies</li>
+                <li>Linens and towels</li>
+                <li>Blankets</li>
+            </ul>
+        </div>
+
+        <div class="section cleaning">
+            <h3>4. Cleaning Supplies:</h3>
+            <ul class="donation-list">
+                <li>Sponges, brooms, and detergents</li>
+            </ul>
+        </div>
+
+        <div class="section personal-care">
+            <h3>5. Personal Care and Hygiene Items:</h3>
+            <ul class="donation-list">
+                <li>Shampoo, conditioner, and soap</li>
+                <li>Toothpaste and toothbrushes</li>
+                <li>Feminine hygiene products (tampons or pads)</li>
+                <li>Diapers and baby wipes</li>
+            </ul>
+        </div>
+
+        <div class="donation-form">
+            <h2>→ Add Your Donation Item<span class="finger-arrow">👉</span></h2> <!-- Arrow icon added here -->
+            <input type="text" placeholder="Item Name" id="itemName" required>
+            <textarea placeholder="Description" id="itemDescription" rows="4" required></textarea>
+            <button id="submitDonation">Submit Donation</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Charity for the Needy. All rights reserved.</p>
+    </footer>
+
+    <script>
+        document.getElementById('submitDonation').addEventListener('click', function() {
+            const itemName = document.getElementById('itemName').value;
+            const itemDescription = document.getElementById('itemDescription').value;
+            if (itemName && itemDescription) {
+                alert(`Thank you for donating: ${itemName}\nDescription: ${itemDescription}`);
+                document.getElementById('itemName').value = '';
+                document.getElementById('itemDescription').value = '';
+            } else {
+                alert('Please fill in all fields.');
+            }
+        });
+    </script>
+</body>
+</html>
